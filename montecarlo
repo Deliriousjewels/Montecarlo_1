@@ -1,0 +1,44 @@
+import matplotlib.pyplot as plt
+import random
+
+def monte_carlo_pi(num_samples=1000000):
+    inside_circle = 0
+
+    for _ in range(num_samples):
+        x = random.uniform(-1, 1)
+        y = random.uniform(-1, 1)
+
+        if x**2 + y**2 <= 1:
+            inside_circle += 1
+
+    pi_estimate = (inside_circle / num_samples) * 4
+    return pi_estimate
+
+def plot_monte_carlo_pi(num_samples=5000):
+    x_inside, y_inside, x_out, y_out = [], [], [], []
+
+    for _ in range(num_samples):
+        x = random.uniform(-1, 1)
+        y = random.uniform(-1, 1)
+
+        if x**2 + y**2 <= 1:
+            x_inside.append(x)
+            y_inside.append(y)
+        else:
+            x_out.append(x)
+            y_out.append(y)
+
+    pi_estimate = (len(x_inside) / num_samples) * 4
+    print(f"Estimated  π: {pi_estimate}")
+
+    plt.figure(figsize=(6,6))
+    plt.scatter(x_inside, y_inside, color='blue', s=1)
+    plt.scatter(x_out, y_out, color='red', s=1)
+    plt.title(f"Monte Carlo π Estimation")
+    plt.show()
+
+if __name__ == "__main__":
+    samples = 1000000
+    result = monte_carlo_pi(samples)
+    print(f"Estimated value of π with {samples} samples: {result}")
+    plot_monte_carlo_pi()
